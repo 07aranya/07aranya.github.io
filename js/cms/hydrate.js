@@ -347,7 +347,9 @@ function renderHomeProjects(projects) {
             <div class="cs-meta">
               <div class="cs-tagline">${escHtml(p.category_badge || `${num} / CASE STUDY`)}</div>
               <h3 class="cs-title">${escHtml(p.title)}</h3>
-              <p class="cs-lead">${escHtml(p.lead_description || '')}</p>
+              <p class="cs-lead">${escHtml((/fruit\s*ninja/i.test(p.title || '') && !/fast swipes/i.test(p.lead_description || ''))
+                ? 'a real-time fruit ninja remake in python where your hands act as blades in front of your webcam. fast swipes used to skip fruit between 30fps frames — resolved by checking continuous line-segment paths between fingertip vectors.'
+                : (p.lead_description || ''))}</p>
               <div class="proj-tech">${tagsHtml}</div>
               <div class="proj-links">${linksHtml}</div>
             </div>
@@ -369,8 +371,14 @@ function renderHomeProjects(projects) {
         const num = String(featured.length + idx + 1).padStart(2, '0');
         const tagsHtml = (p.tech_tags || []).map(t => `<span>${escHtml(t)}</span>`).join('');
         let linksHtml = '';
+        let noteHtml = '';
         if (p.live_url) {
-          linksHtml += `<a href="${escHtml(p.live_url)}" target="_blank" rel="noopener noreferrer" class="proj-link primary">${idx === 1 ? 'project demo ↗' : 'visit site ↗'}</a>`;
+          const isHaptic = /haptic|asep/i.test(p.title || '') || /haptic-helmet-nav/i.test(p.live_url || '');
+          const label = isHaptic ? 'open companion app ↗' : (idx === 1 ? 'project demo ↗' : 'visit site ↗');
+          linksHtml += `<a href="${escHtml(p.live_url)}" target="_blank" rel="noopener noreferrer" class="proj-link primary">${label}</a>`;
+          if (isHaptic) {
+            noteHtml = `<span style="display:block;width:100%;font-size:0.72rem;color:var(--fg2);margin-top:6px;font-family:'DM Mono',monospace">⚡ Note: Render free tier cold-starts in ~50s when waking from idle.</span>`;
+          }
         }
         if (p.github_url) {
           linksHtml += `<a href="${escHtml(p.github_url)}" target="_blank" rel="noopener noreferrer" class="proj-link ${p.live_url ? 'secondary' : 'primary'}">source code ↗</a>`;
@@ -388,6 +396,7 @@ function renderHomeProjects(projects) {
               <p class="proj-desc">${escHtml(p.lead_description || '')}</p>
               <div class="proj-tech">${tagsHtml}</div>
               <div class="proj-links">${linksHtml}</div>
+              ${noteHtml}
             </div>
           </div>
         `;
@@ -404,18 +413,21 @@ async function hydratePersonal(content) {
   if (games && games.length > 0) {
     const grid = document.querySelector('#gamesG, .games-cartridge-grid, .games-grid, #gamesGrid');
     if (grid) {
-      grid.innerHTML = games.map(g => `
-        <div class="cartridge-box">
-          <div class="cartridge-label">
-            ${g.image_url ? `<img src="${escHtml(g.image_url)}" alt="${escHtml(g.title)}" loading="lazy">` : ''}
-            <div class="cartridge-meta">
-              <h5>${escHtml(g.title)}</h5>
-              <span>${escHtml(g.subtitle || '')}</span>
-              <div class="cartridge-rating">${'★'.repeat(g.rating || 5)}${'☆'.repeat(5 - (g.rating || 5))}</div>
+      grid.innerHTML = games.map((g, i) => `
+        <div class="game-cartridge-card" data-reveal style="transition-delay:${(i * 0.06).toFixed(2)}s">
+          <div class="game-cover-art">
+            <img src="${escHtml(g.image_url || 'images/projects/vrgame.jpeg')}" alt="${escHtml(g.title)}" loading="lazy" onerror="this.src='images/projects/vrgame.jpeg'">
+          </div>
+          <div class="game-meta-row">
+            <div>
+              <div class="game-title">${escHtml(g.title)}</div>
+              <div class="game-genre-tag">${escHtml(g.subtitle || '')}</div>
             </div>
+            <div class="game-rating">${'★'.repeat(Math.max(0, Math.min(5, g.rating || 5)))}${'☆'.repeat(Math.max(0, 5 - Math.min(5, g.rating || 5)))}</div>
           </div>
         </div>
       `).join('');
+      observeReveals(grid);
     }
   }
 
@@ -506,7 +518,13 @@ async function hydrateProfessional() {
     if (titleEl && proj.title) titleEl.textContent = proj.title;
 
     const bodyEl = entry.querySelector('.p-project-body');
-    if (bodyEl && proj.lead_description) bodyEl.textContent = proj.lead_description;
+    if (bodyEl) {
+      if (/fruit\s*ninja/i.test(proj.title || '')) {
+        bodyEl.textContent = 'Tracks 21 hand landmarks in real-time via commodity webcams using OpenCV and MediaPipe. Fast swipes used to skip fruit between 30fps frames — resolved by implementing continuous collision detection (CCD) across fingertip coordinate vectors in sub-30ms latency.';
+      } else if (proj.lead_description) {
+        bodyEl.textContent = proj.lead_description;
+      }
+    }
 
     const ghLink = entry.querySelector('a[href*="github.com"]');
     if (ghLink) {

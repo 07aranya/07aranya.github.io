@@ -67,7 +67,7 @@ window.SITE_DEFAULT_DATA = {
     'personal_music_label': "🎵 aranya's rotation — my current favourites!",
     'personal_spotify_profile': 'https://open.spotify.com/user/31qomjj2yspgvf2c3jafmxmdpihq?si=2f6a0a5e31334487',
 
-    'guitar_model': 'Fender Squier Sonic Stratocaster',
+    'guitar_model': 'Squier Sonic Stratocaster',
     'guitar_specs': 'Black • HSS Configuration',
     'guitar_bio': "Playing guitar eases my mind by ten fold. Nothing beats the feeling of mastering a new riff or learning a song I've loved for years.",
     'guitar_can_play': 'Do I Wanna Know, 505, Tum Hi Ho, Raabta, Here With Me, Freaks, All of Me, Perfect, Khairiyat, Wish You Were Here, Choo Lo',
@@ -105,7 +105,7 @@ window.SITE_DEFAULT_DATA = {
     {
       title: 'Gesture Fruit Ninja',
       category_badge: '01 / CASE STUDY · COMPUTER VISION',
-      lead_description: 'a real-time fruit ninja remake in python where your hands act as blades in front of your webcam — no keyboard, mouse, or controller.',
+      lead_description: 'a real-time fruit ninja remake in python where your hands act as blades in front of your webcam. fast swipes used to skip fruit between 30fps frames — resolved by checking continuous line-segment paths between fingertip vectors.',
       tech_tags: ['python', 'opencv', 'mediapipe', 'pygame', 'real-time tracking'],
       github_url: 'https://github.com/07aranya/python-fruit-ninja',
       live_url: '',
@@ -165,8 +165,8 @@ window.SITE_DEFAULT_DATA = {
     {
       title: 'ASeP2: Haptic Navigation',
       category_badge: '05 / HARDWARE & IOT',
-      lead_description: 'an assistive navigation prototype that alerts visually impaired users to nearby obstacles using ultrasonic sensors and vibration motors.',
-      tech_tags: ['python', 'sensors', 'haptics', 'embedded'],
+      lead_description: 'an assistive wearable navigation helmet that guides riders and visually impaired users using speed-adaptive ERM coin vibration motors and ESP32 BLE telemetry.',
+      tech_tags: ['python', 'esp32', 'ble', 'haptics', 'flask'],
       github_url: 'https://github.com/07aranya/haptic-helmet-nav',
       live_url: 'https://haptic-helmet-nav.onrender.com',
       thumbnail_url: 'images/projects/asep.png',

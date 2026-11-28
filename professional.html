@@ -9,16 +9,18 @@
   <meta name="description" content="Aranya's technical field journal: a leather-bound inventor's monograph covering game physics, computer vision, and software engineering.">
   <meta property="og:title" content="aranya :) - technical field journal">
   <meta property="og:description" content="A physical leather-bound inventor's journal covering game physics, computer vision, and software engineering.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/07aranya/portfolio-website-v1/main/images/og-image.jpg">
+  <meta property="og:url" content="https://07aranya.site/professional.html">
+  <meta property="og:image" content="https://07aranya.site/images/og-image.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://07aranya.site/images/og-image.jpg">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/professional-book.css">
+  <link rel="stylesheet" href="css/base.css?v=3">
+  <link rel="stylesheet" href="css/professional-book.css?v=3">
   <link rel="icon" type="image/jpeg" href="images/icon.jpg">
 
   <!-- Google tag (gtag.js) -->
@@ -133,20 +135,24 @@
 
               <span class="p-chapter-kicker">CURRICULUM VITAE &amp; INDICES</span>
               <h2 class="p-title-main" style="font-size:1.6rem">
-                Essential Telemetry &amp; Access
+                Résumé &amp; Profiles
               </h2>
 
               <p class="p-lead-text">
                 Direct access tokens to my complete curriculum vitae, active code repositories, and verified engineering metrics:
               </p>
 
-              <div class="p-action-row">
+              <div class="p-action-row" style="flex-wrap:wrap">
                 <a class="p-btn-dark" href="resume.pdf" download="Aranya_Ghargade_Resume.pdf">
                   <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17" />
                   </svg>
                   Inspect Resume (PDF)
                 </a>
+
+                <button class="p-btn-dark" onclick="document.querySelector('.ribbon-tab[data-spread=\'2\']').click()" type="button" style="background:#1e243b;color:#f2efe6;cursor:pointer" title="Jump straight to inventions and prototypes">
+                  <span>🚀</span> Jump to Projects (Spread 2) →
+                </button>
 
                 <button class="p-btn-outline copy-email-btn" data-email="07aranya@gmail.com" type="button">
                   <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -401,7 +407,7 @@
                 </div>
                 <h4 class="p-project-title">Fruit Ninja Optical Gesture Tracking</h4>
                 <p class="p-project-body">
-                  Tracks 21 hand landmarks in real-time via commodity webcams using OpenCV and MediaPipe. Calculates instantaneous hand velocity vectors to compute physics blade slices in sub-30ms latency.
+                  Tracks 21 hand landmarks in real-time via commodity webcams using OpenCV and MediaPipe. Fast swipes used to skip fruit between 30fps frames — resolved by implementing continuous collision detection (CCD) across fingertip coordinate vectors in sub-30ms latency.
                 </p>
                 <button class="p-btn-outline" id="fnPhotosBtn" type="button" style="font-size:0.72rem;padding:3px 8px">
                   <span>📸</span> Media
@@ -418,14 +424,15 @@
                 <p class="p-project-body">
                   An assistive wearable navigation system that guides riders and visually impaired users through non-intrusive directional vibration pulses mapped across the helmet circumference using an ESP32.
                 </p>
-                <div style="display:flex;gap:6px">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
                   <button class="p-btn-outline" id="asepPhotosBtn" type="button" style="font-size:0.72rem;padding:3px 8px">
-                    <span>📸</span> Photos
+                    <span>📸</span> Specs &amp; Media
                   </button>
-                  <a href="https://haptic-helmet-nav.onrender.com" target="_blank" rel="noopener" class="p-btn-outline" style="font-size:0.72rem;padding:3px 8px">
-                    Live Dashboard ↗
+                  <a href="https://haptic-helmet-nav.onrender.com" target="_blank" rel="noopener" class="p-btn-outline" style="font-size:0.72rem;padding:3px 8px" title="Free tier spins down when idle — takes ~50s to wake up">
+                    Open Companion App ↗
                   </a>
                 </div>
+                <span style="font-size:0.68rem;color:var(--p-ink-muted);font-style:italic;display:block;margin-top:4px">Hosted on Render free tier (cold-starts in ~50s when sleeping).</span>
               </div>
 
               <div class="page-running-foot">
@@ -457,15 +464,15 @@
                 </button>
               </div>
 
-              <!-- Invention 06: AEM Gyro Ball Balancing -->
+              <!-- Invention 06: Gyro Ball Controller -->
               <div class="p-project-entry">
                 <div class="p-project-top">
-                  <span class="p-project-id">INVENTION 06 // CONTROL PHYSICS</span>
+                  <span class="p-project-id">INVENTION 06 // EMBEDDED PHYSICS</span>
                   <a href="https://github.com/07aranya/gyro-ball-controller" target="_blank" rel="noopener" class="p-btn-outline" style="padding:2px 8px;font-size:0.68rem">GitHub ↗</a>
                 </div>
-                <h4 class="p-project-title">AEM Gyro Ball Balancing Simulation</h4>
+                <h4 class="p-project-title">Gyro Ball Controller</h4>
                 <p class="p-project-body">
-                  A physics simulation created for the Applied Engineering Mechanics course. Simulates platform tilting, angular momentum, and PID balancing loops to keep an airborne ball stabilized.
+                  A real-time balance game controlled by tilting a physical ESP32 microcontroller wired to an MPU6050 gyroscope and accelerometer. Calculates angular tilt vectors in real-time C++ to steer an in-game physics sphere across dynamic obstacle mazes.
                 </p>
                 <button class="p-btn-outline" id="aemPhotosBtn" type="button" style="font-size:0.72rem;padding:3px 8px">
                   <span>📸</span> Media
@@ -621,7 +628,7 @@
             <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             LinkedIn
           </a>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=07aranya@gmail.com" target="_blank" class="fl">
+          <a href="mailto:07aranya@gmail.com" class="fl">
             <svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
             Email
           </a>
@@ -657,6 +664,7 @@
 
   <!-- SCRIPTS -->
   <script>
+    (() => {
     /* Cursor handling */
     const cur = document.getElementById('cur'), cr = document.getElementById('cur-r');
     let mx = 0, my = 0, rx = 0, ry = 0;
@@ -682,14 +690,15 @@
         document.getElementById('rLbl').textContent = dark ? 'dark' : 'light'; 
       });
     }
+    })();
   </script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/cms/default-data.js"></script>
-  <script src="js/cms/supabase-client.js"></script>
-  <script src="js/cms/hydrate.js"></script>
-  <script src="js/core/main.js"></script>
-  <script src="js/professional/professional-book.js"></script>
+  <script src="js/cms/default-data.js?v=3"></script>
+  <script src="js/cms/supabase-client.js?v=3"></script>
+  <script src="js/cms/hydrate.js?v=3"></script>
+  <script src="js/core/main.js?v=3"></script>
+  <script src="js/professional/professional-book.js?v=3"></script>
 </body>
 
 </html>

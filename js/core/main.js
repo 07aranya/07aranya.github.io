@@ -8,7 +8,10 @@ if (cur) {
 }
 
 /* ══ NAV SCROLL ══════════════════════════════════ */
-window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('sc', scrollY > 50), { passive: true });
+window.addEventListener('scroll', () => {
+  const n = document.getElementById('nav');
+  if (n) n.classList.toggle('sc', scrollY > 50);
+}, { passive: true });
 
 
 /* ══ COSMIC TOUR (THREE.JS + GSAP) ══════════════ */
@@ -636,7 +639,7 @@ function initCosmicTour() {
         // If they fall too far, reset them to the opposite side of the bounding box to create an infinite loop
         if (c.mesh.position.distanceTo(c.origPos) > 600) {
           c.mesh.position.copy(c.origPos);
-          c.mesh.position.subScaledVector(c.dir, 300); // pull them back slightly so they fall in continuously
+          c.mesh.position.addScaledVector(c.dir, -300); // pull them back slightly so they fall in continuously
         }
       });
     }
@@ -719,10 +722,8 @@ function initCosmicTour() {
 //   d.innerHTML = `<span class="mdot"></span>${s}`; mq.appendChild(d);
 // });
 
-/* ══ SWAP WORDS ════════════════════════════════ */
-const swW = ['building things 🔨', 'solving problems 🧩', 'making games 🎮', 'grinding DSA 📊', 'learning everything 📚', 'shipping code 🚀'];
-let swi = 0; const swEl = document.getElementById('swapEl');
-setInterval(() => { swEl.classList.add('h'); setTimeout(() => { swi = (swi + 1) % swW.length; swEl.textContent = swW[swi]; swEl.classList.remove('h') }, 260) }, 2600);
+/* ══ SWAP WORDS (RETIRED) ══════════════════════ */
+// Retired header swap animation removed to prevent idle timers.
 
 /* ══ NAME HOVER LETTERS ════════════════════════ */
 const nh = document.getElementById('nameHover');
@@ -910,9 +911,24 @@ document.querySelectorAll('.mag').forEach(b => {
 
 
 /* ══ PAGE TRANSITIONS ════════════════════════════ */
-function nav2(url) { const o = document.getElementById('pgOv'); o.style.transition = 'transform .85s cubic-bezier(.7,0,.3,1)'; o.style.transform = 'translateY(0)'; setTimeout(() => location.href = url, 830) }
+function nav2(url) {
+  const o = document.getElementById('pgOv');
+  if (!o) { location.href = url; return; }
+  o.style.transition = 'transform .85s cubic-bezier(.7,0,.3,1)';
+  o.style.transform = 'translateY(0)';
+  setTimeout(() => location.href = url, 830);
+}
 document.querySelectorAll('[data-page]').forEach(el => el.addEventListener('click', e => { const p = el.getAttribute('data-page'); const c2 = location.pathname.split('/').pop() || 'index.html'; if (!p || p === c2) return; e.preventDefault(); nav2(p) }));
-window.addEventListener('pageshow', () => { const o = document.getElementById('pgOv'); o.style.transition = 'none'; o.style.transform = 'translateY(0)'; requestAnimationFrame(() => requestAnimationFrame(() => { o.style.transition = 'transform 1.1s cubic-bezier(.7,0,.3,1)'; o.style.transform = 'translateY(100%)' })) });
+window.addEventListener('pageshow', () => {
+  const o = document.getElementById('pgOv');
+  if (!o) return;
+  o.style.transition = 'none';
+  o.style.transform = 'translateY(0)';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    o.style.transition = 'transform 1.1s cubic-bezier(.7,0,.3,1)';
+    o.style.transform = 'translateY(100%)';
+  }));
+});
 
 /* ══ MEDIA MODAL ════════════════════════════════ */
 const mModal = document.getElementById('mediaModal');

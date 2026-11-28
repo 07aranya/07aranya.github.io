@@ -8,9 +8,11 @@
   <meta name="description" content="Aranya's portfolio. CSE student, developer, and builder.">
   <meta property="og:title" content="Aranya | Developer &amp; Builder">
   <meta property="og:description" content="Aranya's portfolio. CSE student, developer, and builder.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/07aranya/portfolio-website-v1/main/images/og-image.jpg">
+  <meta property="og:url" content="https://07aranya.site/">
+  <meta property="og:image" content="https://07aranya.site/images/og-image.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://07aranya.site/images/og-image.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,10 +21,10 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/home.css">
-  <link rel="stylesheet" href="css/workbench.css">
-  <link rel="stylesheet" href="css/arena.css">
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/home.css?v=4">
+  <link rel="stylesheet" href="css/workbench.css?v=3">
+  <link rel="stylesheet" href="css/arena.css?v=3">
   <link rel="icon" type="image/jpeg" href="images/icon.jpg">
 
   <!-- Google tag (gtag.js) -->
@@ -64,7 +66,11 @@
         <span class="row r1"><span class="inner"><span class="mt">hi i'm</span></span></span>
         <span class="row r2"><span class="inner"><span class="name-hover" id="nameHover">aranya</span></span></span>
       </h1>
-      <p class="h-sub"><span>second-year cse student building games, interactive experiments, and software from scratch.</span></p>
+      <p class="h-sub"><span>Second-year CSE student at VIT Pune building real-time vision systems, games, and tangible software. Focused on low-latency tracking, physics loops, and microcontrollers.</span></p>
+      <div class="h-actions">
+        <a href="#work" class="h-btn-primary">View projects ↓</a>
+        <a href="resume.pdf" download="Aranya_Ghargade_Resume.pdf" class="h-btn-secondary">Résumé (PDF) ↗</a>
+      </div>
     </div>
     <div class="h-scroll">
       <div class="pipe">
@@ -126,7 +132,7 @@
             </p>
             <div class="dual-bullets">
               <div class="dual-item"><span class="d-bullet">↳</span><span><strong>Speedcubing (PB: 12.06s):</strong> Sub-13s 3x3 solver. Pure algorithmic spatial memory and sub-200ms finger tricks.</span></div>
-              <div class="dual-item"><span class="d-bullet">↳</span><span><strong>Fender Stratocaster:</strong> Black Squier Sonic HSS. Picking up Bollywood melodies and indie riffs by ear to reset the mind.</span></div>
+              <div class="dual-item"><span class="d-bullet">↳</span><span><strong>Squier Sonic Stratocaster:</strong> Black finish (HSS). Picking up Bollywood melodies and indie riffs by ear to reset the mind.</span></div>
               <div class="dual-item"><span class="d-bullet">↳</span><span><strong>Court Sports &amp; 7 Cities:</strong> Badminton reflexes, state-level football-tennis runner-up, and lived across 7 Indian cities.</span></div>
             </div>
           </div>
@@ -258,7 +264,7 @@
             <span class="group-label">LIFE, REFLEX &amp; SOUND (50%)</span>
             <div class="capsules-rack" id="lifeRack">
               <button class="capsule-pill life" data-tip="Official 12.06s PB · sub-13s competitive solver">12.06s Speedcubing</button>
-              <button class="capsule-pill life" data-tip="Black Sonic Strat (HSS) · riffs &amp; ear melodies">Fender Stratocaster</button>
+              <button class="capsule-pill life" data-tip="Black Squier Sonic Stratocaster (HSS) · riffs &amp; ear melodies">Squier Sonic Stratocaster</button>
               <button class="capsule-pill life" data-tip="Court footwork, agility &amp; hand-eye coordination">Badminton</button>
               <button class="capsule-pill life" data-tip="Nagpur, Mumbai, Goa, Baramati, Hyderabad, Kolhapur, Pune">7 Indian Cities</button>
               <button class="capsule-pill life" data-tip="State-level runner up tournament competitor">Football-Tennis Medal</button>
@@ -304,15 +310,15 @@
       <div class="free-card" data-index="0">
         <span class="card-sticker">SONIC STRAT</span>
         <div class="card-media-wrap">
-          <img src="images/guitar1.jpg" alt="Fender Squier Sonic Stratocaster" loading="lazy">
+          <img src="images/guitar1.jpg" alt="Squier Sonic Stratocaster" loading="lazy">
         </div>
         <div class="card-body">
           <div class="card-tag-row">
             <span class="card-tag">01 // MUSIC</span>
             <span class="card-num">🎸</span>
           </div>
-          <h3 class="card-title">Fender Stratocaster</h3>
-          <p class="card-desc">Black Squier Sonic HSS. Learning Arctic Monkeys riffs &amp; Bollywood melodies by ear to reset the mind.</p>
+          <h3 class="card-title">Squier Sonic Stratocaster</h3>
+          <p class="card-desc">Black Squier Sonic Stratocaster (HSS). Learning Arctic Monkeys riffs &amp; Bollywood melodies by ear to reset the mind.</p>
         </div>
       </div>
 
@@ -431,7 +437,7 @@
           <div class="cs-meta">
             <div class="cs-tagline">01 / CASE STUDY · COMPUTER VISION</div>
             <h3 class="cs-title">Gesture Fruit Ninja</h3>
-            <p class="cs-lead">a real-time fruit ninja remake in python where your hands act as blades in front of your webcam — no keyboard, mouse, or controller.</p>
+            <p class="cs-lead">a real-time fruit ninja remake in python where your hands act as blades in front of your webcam. fast swipes used to skip fruit between 30fps frames — resolved by checking continuous line-segment paths between fingertip vectors.</p>
             <div class="proj-tech">
               <span>python</span><span>opencv</span><span>mediapipe</span><span>pygame</span><span>real-time tracking</span>
             </div>
@@ -572,12 +578,13 @@
         <div class="proj-card-body">
           <div class="proj-num">05 / HARDWARE &amp; IOT</div>
           <div class="proj-name">ASeP2: Haptic Navigation</div>
-          <p class="proj-desc">an assistive navigation prototype that alerts visually impaired users to nearby obstacles using ultrasonic sensors and vibration motors.</p>
-          <div class="proj-tech"><span>python</span><span>sensors</span><span>haptics</span><span>embedded</span></div>
+          <p class="proj-desc">an assistive wearable navigation helmet that guides riders and visually impaired users using speed-adaptive ERM coin vibration motors and ESP32 BLE telemetry.</p>
+          <div class="proj-tech"><span>python</span><span>esp32</span><span>ble</span><span>haptics</span><span>flask</span></div>
           <div class="proj-links">
-            <a href="https://haptic-helmet-nav.onrender.com" target="_blank" rel="noopener noreferrer" class="proj-link primary">project demo ↗</a>
+            <a href="https://haptic-helmet-nav.onrender.com" target="_blank" rel="noopener noreferrer" class="proj-link primary" title="Free tier spins down when idle — takes ~50s to wake up on first click">open companion app ↗</a>
             <a href="https://github.com/07aranya/haptic-helmet-nav" target="_blank" rel="noopener noreferrer" class="proj-link secondary">source code ↗</a>
           </div>
+          <span style="display:block;font-size:0.72rem;color:var(--fg2);margin-top:6px;font-family:'DM Mono',monospace">⚡ Note: Render free tier cold-starts in ~50s when waking from idle.</span>
         </div>
       </div>
 
@@ -702,7 +709,7 @@
               <img src="images/places/goa1.jpeg" alt="places I've lived in and travelled to"
                 data-images='["images/places/goa1.jpeg", "images/places/WhatsApp Image 2026-05-01 at 14.55.27 (1).jpeg", "images/places/WhatsApp Image 2026-05-01 at 14.55.27 (2).jpeg", "images/places/WhatsApp Image 2026-05-01 at 14.55.27.jpeg", "images/places/WhatsApp Image 2026-05-01 at 14.55.28 (1).jpeg", "images/places/WhatsApp Image 2026-05-01 at 14.55.28.jpeg", "images/places/WhatsApp Image 2026-05-01 at 14.59.42 (1).jpeg", "images/places/WhatsApp Image 2026-05-01 at 14.59.42 (2).jpeg", "images/places/WhatsApp Image 2026-05-01 at 14.59.42 (3).jpeg", "images/places/WhatsApp Image 2026-05-01 at 14.59.42.jpeg", "images/places/WhatsApp Image 2026-05-01 at 14.59.43 (1).jpeg", "images/places/WhatsApp Image 2026-05-01 at 14.59.43.jpeg"]'>
             </div>
-            <p class="tl-d">lived in pune, mumbai, nagpur, goa, hyderabad, baramati, kolhapur, and solapur. love traveling to places like hampi, agra, and nainital.</p>
+            <p class="tl-d">lived across 7 cities: nagpur, mumbai, goa, hyderabad, baramati, kolhapur, and pune. love traveling to places like hampi, agra, nainital, and solapur.</p>
             <div class="tl-foot"><span class="ty">2010-2026</span><span class="tb tbp">places</span></div>
           </div>
         </div>
@@ -772,7 +779,7 @@
               d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
           </svg>LinkedIn</a>
 
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=07aranya@gmail.com" target="_blank" class="fl"><svg
+        <a href="mailto:07aranya@gmail.com" class="fl"><svg
             viewBox="0 0 24 24">
             <path
               d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
@@ -809,12 +816,12 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/cms/default-data.js"></script>
-  <script src="js/cms/supabase-client.js"></script>
-  <script src="js/cms/hydrate.js"></script>
-  <script src="js/core/main.js"></script>
-  <script src="js/home/workbench.js"></script>
-  <script src="js/home/arena.js"></script>
+  <script src="js/cms/default-data.js?v=3"></script>
+  <script src="js/cms/supabase-client.js?v=3"></script>
+  <script src="js/cms/hydrate.js?v=3"></script>
+  <script src="js/core/main.js?v=3"></script>
+  <script src="js/home/workbench.js?v=3"></script>
+  <script src="js/home/arena.js?v=3"></script>
 </body>
 
 </html>

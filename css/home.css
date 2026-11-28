@@ -1,12 +1,12 @@
     /* â”€â”€ HERO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
     #hero {
-      height: 100vh;
+      min-height: 100vh;
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 0 3rem 5.5rem;
-      overflow: hidden
+      justify-content: center;
+      padding: 6rem 3rem 4rem;
+      overflow: hidden;
     }
 
     .h-content {
@@ -126,12 +126,12 @@
 
     .h-sub {
       font-family: 'DM Sans', sans-serif;
-      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
       font-weight: 400;
-      color: var(--fg2);
+      color: #c5c1b6;
       margin-top: 1.5rem;
       margin-bottom: 2rem;
-      max-width: 620px;
+      max-width: 660px;
       line-height: 1.6;
       overflow: hidden;
       letter-spacing: normal;
@@ -142,6 +142,66 @@
       transform: translateY(115%);
       animation: up 0.8s 0.3s var(--ease) forwards;
       will-change: transform;
+    }
+
+    .h-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+      pointer-events: auto;
+      flex-wrap: wrap;
+      z-index: 5;
+    }
+
+    .h-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      background: var(--lime);
+      color: #08080d;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .h-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200, 245, 61, 0.35);
+      background: #d6fa5c;
+    }
+
+    .h-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--fg);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s, border-color 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .h-btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--lime);
+      color: var(--lime);
+      background: rgba(200, 245, 61, 0.08);
     }
 
     .swap {
@@ -1532,6 +1592,24 @@
 
     /* Responsive: stack on mobile */
     @media(max-width:768px) {
+      #hero {
+        padding: 5rem 1.25rem 3rem;
+      }
+
+      .h1 {
+        font-size: clamp(2.2rem, 11vw, 3.8rem);
+      }
+
+      .sec,
+      .now-sec,
+      .photo-hover-sec {
+        padding: 4rem 1.25rem;
+      }
+
+      .now-grid {
+        grid-template-columns: 1fr;
+      }
+
       .tl-track {
         left: 20px;
       }

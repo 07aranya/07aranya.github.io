@@ -46,10 +46,10 @@ window.TRACKS_DATA = window.TRACKS_DATA || [
     num: 'MEMO 04',
     tag: 'NON-TECH // MUSIC',
     title: 'strat_chords.aiff',
-    story: 'Black Fender Squier Sonic Stratocaster (HSS configuration). Learning Bollywood melodies and Arctic Monkeys riffs by ear. Playing guitar eases my mind by tenfold and completely resets my brain when code gets chaotic.',
-    badge: 'fender strat',
+    story: 'Black Squier Sonic Stratocaster (HSS configuration). Learning Bollywood melodies and Arctic Monkeys riffs by ear. Playing guitar eases my mind by tenfold and completely resets my brain when code gets chaotic.',
+    badge: 'squier strat',
     photo: 'images/guitar1.jpg',
-    caption: 'fender stratocaster hss · sonic black'
+    caption: 'squier sonic stratocaster hss · sonic black'
   }
 ];
 
