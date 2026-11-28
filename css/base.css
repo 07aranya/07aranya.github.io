@@ -511,23 +511,123 @@
     }
 
 /* â”€â”€ MEDIA MODAL â”€â”€ */
-.media-modal {
+.media-modal,
+#photoModal {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 0, 0.92);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s var(--ease);
+  transition: opacity 0.3s var(--ease);
 }
-.media-modal.open {
-  opacity: 1;
-  pointer-events: auto;
+.media-modal.open,
+#photoModal.open {
+  display: flex !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+#photoModal .modal-content {
+  position: relative;
+  width: 90vw;
+  max-width: 960px;
+  height: 80vh;
+  max-height: 750px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#photoModal .modal-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+#photoModal .modal-img.fading {
+  opacity: 0;
+}
+
+#photoModal .modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-size: 2rem;
+  color: var(--fg);
+  cursor: pointer;
+  z-index: 2010;
+  line-height: 1;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+}
+
+#photoModal .modal-close:hover {
+  background: var(--coral);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+#photoModal .modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.8rem;
+  color: var(--fg);
+  cursor: pointer;
+  padding: 0.8rem;
+  user-select: none;
+  z-index: 2010;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+}
+
+#photoModal .modal-nav:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-50%) scale(1.1);
+}
+
+#photoModal .modal-prev {
+  left: 1.5rem;
+}
+
+#photoModal .modal-next {
+  right: 1.5rem;
+}
+
+#photoModal .modal-counter {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--fg2);
+  letter-spacing: 0.05em;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 12px;
+  border-radius: 999px;
+  z-index: 2010;
 }
 .mm-close {
   position: absolute;

@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Silkscreen:wght@400;700&family=Press+Start+2P&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/base.css?v=2">
-  <link rel="stylesheet" href="css/personal-rpg.css?v=2">
+  <link rel="stylesheet" href="css/base.css?v=5">
+  <link rel="stylesheet" href="css/personal-rpg.css?v=5">
   <link rel="icon" type="image/jpeg" href="images/icon.jpg">
 
   <!-- Google tag (gtag.js) -->
@@ -715,10 +715,16 @@
         pm.classList.add('open');
       });
     }
-    document.getElementById('pmClose').addEventListener('click', () => pm.classList.remove('open'));
-    document.getElementById('pmPrev').addEventListener('click', (e) => { e.stopPropagation(); updatePhoto(-1); });
-    document.getElementById('pmNext').addEventListener('click', (e) => { e.stopPropagation(); updatePhoto(1); });
-    pm.addEventListener('click', (e) => { if (e.target === pm || e.target === document.querySelector('.modal-content')) pm.classList.remove('open'); });
+    document.getElementById('pmClose')?.addEventListener('click', () => pm.classList.remove('open'));
+    document.getElementById('pmPrev')?.addEventListener('click', (e) => { e.stopPropagation(); updatePhoto(-1); });
+    document.getElementById('pmNext')?.addEventListener('click', (e) => { e.stopPropagation(); updatePhoto(1); });
+    pm?.addEventListener('click', (e) => { if (e.target === pm) pm.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => {
+      if (!pm || !pm.classList.contains('open')) return;
+      if (e.key === 'Escape') pm.classList.remove('open');
+      if (e.key === 'ArrowLeft') updatePhoto(-1);
+      if (e.key === 'ArrowRight') updatePhoto(1);
+    });
     })();
   </script>
 
