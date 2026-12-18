@@ -100,7 +100,7 @@ window.SITE_DEFAULT_DATA = {
     'social_email': '07aranya@gmail.com'
   },
 
-  // ── ALL 6 PROJECTS (WITH CASE STUDIES) ──────────────────────
+  // ── PROJECTS (WITH CASE STUDIES) ────────────────────────────
   projects: [
     {
       title: 'Gesture Fruit Ninja',
@@ -185,6 +185,30 @@ window.SITE_DEFAULT_DATA = {
       is_featured: false,
       page_visibility: 'both',
       display_order: 6
+    },
+    {
+      title: 'Vision2Braille',
+      category_badge: '07 / ASSISTIVE TECHNOLOGY',
+      lead_description: 'a real-time indian sign language fingerspelling recognizer that translates webcam hand gestures into tactile six-dot braille using an ESP32-controlled solenoid cell, with voice feedback and a live dashboard.',
+      tech_tags: ['python', 'opencv', 'mediapipe', 'scikit-learn', 'flask', 'esp32'],
+      github_url: 'https://github.com/07aranya/vision-2-braille',
+      live_url: '',
+      thumbnail_url: '',
+      is_featured: false,
+      page_visibility: 'both',
+      display_order: 7
+    },
+    {
+      title: 'LandChain — Land Registry',
+      category_badge: '08 / FULL-STACK & DATABASES',
+      lead_description: 'a digital land registry for managing property records, verifying ownership, and processing transfer requests. a flask and mysql backend uses a SHA-256 hash chain to make transaction history tamper-evident.',
+      tech_tags: ['python', 'flask', 'mysql', 'javascript', 'sha-256'],
+      github_url: 'https://github.com/07aranya/smart-registry-system',
+      live_url: '',
+      thumbnail_url: '',
+      is_featured: false,
+      page_visibility: 'both',
+      display_order: 8
     }
   ],
 

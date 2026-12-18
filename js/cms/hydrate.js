@@ -252,7 +252,14 @@ async function hydrateIndex() {
   // Hydrate Projects
   const projects = await window.sbHelpers.getProjects();
   if (projects && projects.length > 0) {
-    renderHomeProjects(projects);
+    // Keep newly shipped projects visible until they are added to the CMS.
+    const newProjectTitles = ['Vision2Braille', 'LandChain — Land Registry'];
+    const newProjects = (window.SITE_DEFAULT_DATA?.projects || []).filter(p =>
+      newProjectTitles.includes(p.title) && !projects.some(existing =>
+        existing.title === p.title || existing.github_url === p.github_url
+      )
+    );
+    renderHomeProjects([...projects, ...newProjects]);
   }
 }
 
@@ -504,7 +511,9 @@ async function hydrateProfessional() {
     { match: p => /fruit\s*ninja/i.test(p.title || '') || /python-fruit-ninja/i.test(p.github_url || ''), entryText: /fruit\s*ninja/i },
     { match: p => /asep|haptic/i.test(p.title || '') || /haptic-helmet-nav/i.test(p.github_url || ''), entryText: /asep|haptic/i },
     { match: p => /cbse/i.test(p.title || '') || /CBSE-Website/i.test(p.github_url || ''), entryText: /cbse/i },
-    { match: p => /gyro|aem/i.test(p.title || '') || /gyro-ball-controller/i.test(p.github_url || ''), entryText: /gyro|aem/i }
+    { match: p => /gyro|aem/i.test(p.title || '') || /gyro-ball-controller/i.test(p.github_url || ''), entryText: /gyro|aem/i },
+    { match: p => /vision\s*2\s*braille/i.test(p.title || '') || /vision-2-braille/i.test(p.github_url || ''), entryText: /vision2braille/i },
+    { match: p => /landchain|land\s+registry/i.test(p.title || '') || /smart-registry-system/i.test(p.github_url || ''), entryText: /landchain/i }
   ];
 
   const entries = Array.from(document.querySelectorAll('.spread-chapter[data-spread-idx="3"] .p-project-entry'));
@@ -524,6 +533,11 @@ async function hydrateProfessional() {
       } else if (proj.lead_description) {
         bodyEl.textContent = proj.lead_description;
       }
+    }
+
+    const chipList = entry.querySelector('.p-chip-list');
+    if (chipList && Array.isArray(proj.tech_tags)) {
+      chipList.innerHTML = proj.tech_tags.map(t => `<span class="p-chip">${escHtml(t)}</span>`).join('');
     }
 
     const ghLink = entry.querySelector('a[href*="github.com"]');
@@ -547,7 +561,7 @@ async function hydrateProfessional() {
     }
   });
 
-  // Append any extra CMS projects added beyond the 6 built-in journal entries
+  // Append any extra CMS projects added beyond the built-in journal entries
   const extras = profProjects.filter(p => !matched.has(p));
   const spread3Right = document.querySelector('.spread-chapter[data-spread-idx="3"] .right-page');
   if (spread3Right) {
