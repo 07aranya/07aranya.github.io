@@ -204,7 +204,7 @@ window.SITE_DEFAULT_DATA = {
       lead_description: 'a digital land registry for managing property records, verifying ownership, and processing transfer requests. a flask and mysql backend uses a SHA-256 hash chain to make transaction history tamper-evident.',
       tech_tags: ['python', 'flask', 'mysql', 'javascript', 'sha-256'],
       github_url: 'https://github.com/07aranya/smart-registry-system',
-      live_url: 'https://landchain-web-production.up.railway.app/login',
+      live_url: 'https://landchain-web-production.up.railway.app/login#demo-login',
       thumbnail_url: 'images/projects/landchain.jpg',
       is_featured: false,
       page_visibility: 'both',

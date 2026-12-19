@@ -266,6 +266,14 @@ function escHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function projectLiveUrl(url) {
+  // Previously imported LandChain CMS rows link to the same page without the demo section anchor.
+  if (url === 'https://landchain-web-production.up.railway.app/login') {
+    return `${url}#demo-login`;
+  }
+  return url;
+}
+
 function observeReveals(root) {
   if (!root || typeof IntersectionObserver === 'undefined') return;
   const obs = new IntersectionObserver(entries => {
@@ -308,7 +316,7 @@ function renderHomeProjects(projects) {
 
       let linksHtml = '';
       if (p.live_url) {
-        linksHtml += `<a href="${escHtml(p.live_url)}" target="_blank" rel="noopener noreferrer" class="proj-link primary">live demo ↗</a>`;
+        linksHtml += `<a href="${escHtml(projectLiveUrl(p.live_url))}" target="_blank" rel="noopener noreferrer" class="proj-link primary">live demo ↗</a>`;
       }
       if (p.github_url) {
         const cls = p.live_url ? 'secondary' : 'primary';
@@ -375,8 +383,9 @@ function renderHomeProjects(projects) {
         let noteHtml = '';
         if (p.live_url) {
           const isHaptic = /haptic|asep/i.test(p.title || '') || /haptic-helmet-nav/i.test(p.live_url || '');
-          const label = isHaptic ? 'open companion app ↗' : (idx === 1 ? 'project demo ↗' : 'visit site ↗');
-          linksHtml += `<a href="${escHtml(p.live_url)}" target="_blank" rel="noopener noreferrer" class="proj-link primary">${label}</a>`;
+          const liveUrl = projectLiveUrl(p.live_url);
+          const label = liveUrl.endsWith('#demo-login') ? 'try demo logins ↗' : (isHaptic ? 'open companion app ↗' : (idx === 1 ? 'project demo ↗' : 'visit site ↗'));
+          linksHtml += `<a href="${escHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="proj-link primary">${label}</a>`;
           if (isHaptic) {
             noteHtml = `<span style="display:block;width:100%;font-size:0.72rem;color:var(--fg2);margin-top:6px;font-family:'DM Mono',monospace">⚡ Note: Render free tier cold-starts in ~50s when waking from idle.</span>`;
           }
@@ -549,7 +558,7 @@ async function hydrateProfessional(content = {}) {
     const liveLink = entry.querySelector('[data-cms-live]') || entry.querySelector('a:not([href*="github.com"])');
     if (liveLink) {
       if (proj.live_url) {
-        liveLink.href = proj.live_url;
+        liveLink.href = projectLiveUrl(proj.live_url);
         liveLink.style.display = '';
       } else {
         liveLink.style.display = 'none';
