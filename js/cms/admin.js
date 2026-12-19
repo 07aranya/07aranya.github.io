@@ -398,13 +398,39 @@ async function saveFooterContent() {
 let allProjects = [];
 
 async function loadProjects() {
-  allProjects = await window.sbHelpers.getProjects();
+  const [projects, content] = await Promise.all([
+    window.sbHelpers.getProjects(),
+    window.sbHelpers.getSiteContent()
+  ]);
+  allProjects = projects;
   const list = document.getElementById('projectsList');
   if (!list) return;
 
-  // Fallback to default if empty
+  // Import the new projects when an authenticated administrator opens the dashboard.
+  // Existing CMS rows keep their edited values.
+  if (allProjects.length > 0) {
+    for (const [title, key] of Object.entries(window.portfolioProjectKeys)) {
+      if (content[key]) continue;
+      const project = window.SITE_DEFAULT_DATA.projects.find(p => p.title === title);
+      try {
+        let row = allProjects.find(p => p.title === title || p.github_url === project.github_url);
+        if (!row) {
+          const saved = await window.sbHelpers.saveProject(project);
+          row = saved?.[0];
+          if (!row?.id) throw new Error('No saved project record returned');
+          allProjects.push(row);
+        }
+        await window.sbHelpers.setSiteContent(key, String(row.id));
+        content[key] = String(row.id);
+      } catch (err) {
+        showToast('Could not import ' + project.title + ': ' + err.message, true);
+      }
+    }
+  }
+
+  // Keep any pending imports editable even if the database could not save them.
   const projs = (allProjects && allProjects.length > 0) 
-    ? allProjects 
+    ? [...allProjects, ...window.getMissingPortfolioProjects(allProjects, content)]
     : (window.SITE_DEFAULT_DATA ? window.SITE_DEFAULT_DATA.projects : []);
 
   if (projs.length === 0) {
@@ -430,7 +456,7 @@ async function loadProjects() {
 
       <div class="proj-admin-actions">
         <button class="btn btn-sm btn-ghost" onclick="openEditProjectModal(${p.id || `'${p.title}'`})">Edit</button>
-        <button class="btn btn-sm btn-danger-ghost" onclick="deleteProject(${p.id || `'${p.title}'`})">Delete</button>
+        ${p.id ? `<button class="btn btn-sm btn-danger-ghost" onclick="deleteProject(${p.id})">Delete</button>` : ''}
       </div>
     </div>
   `).join('');
@@ -439,6 +465,7 @@ async function loadProjects() {
 function openAddProjectModal() {
   document.getElementById('projectForm').reset();
   document.getElementById('projId').value = '';
+  document.getElementById('projOrder').value = '';
   document.getElementById('projModalTitle').textContent = 'Add New Project';
   document.getElementById('projectModal').style.display = 'flex';
 }
@@ -449,6 +476,7 @@ function openEditProjectModal(id) {
   if (!p) return;
 
   document.getElementById('projId').value = p.id || '';
+  document.getElementById('projOrder').value = p.display_order ?? '';
   document.getElementById('projTitle').value = p.title || '';
   document.getElementById('projBadge').value = p.category_badge || '';
   document.getElementById('projLead').value = p.lead_description || '';
@@ -500,6 +528,10 @@ async function handleSaveProject(e) {
   };
 
   if (idVal) projectData.id = parseInt(idVal, 10);
+  else {
+    const order = document.getElementById('projOrder').value;
+    if (order !== '') projectData.display_order = Number(order);
+  }
 
   try {
     await window.sbHelpers.saveProject(projectData);

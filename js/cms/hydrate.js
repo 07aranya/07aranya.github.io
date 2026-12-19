@@ -21,7 +21,7 @@
 
     // 2. PAGE SPECIFIC HYDRATION
     if (isIndex) {
-      await hydrateIndex();
+      await hydrateIndex(content);
     } else if (isPersonal) {
       await hydratePersonal(content);
     } else if (isProfessional) {
@@ -222,7 +222,7 @@ function hydrateSiteContent(c, page) {
 }
 
 // ── 2. INDEX PAGE HYDRATOR ──────────────────────────────────
-async function hydrateIndex() {
+async function hydrateIndex(content = {}) {
   // Hydrate Interests
   const interests = await window.sbHelpers.getInterests();
   if (interests && interests.length > 0) {
@@ -253,13 +253,7 @@ async function hydrateIndex() {
   const projects = await window.sbHelpers.getProjects();
   if (projects && projects.length > 0) {
     // Keep newly shipped projects visible until they are added to the CMS.
-    const newProjectTitles = ['Vision2Braille', 'LandChain — Land Registry'];
-    const newProjects = (window.SITE_DEFAULT_DATA?.projects || []).filter(p =>
-      newProjectTitles.includes(p.title) && !projects.some(existing =>
-        existing.title === p.title || existing.github_url === p.github_url
-      )
-    );
-    renderHomeProjects([...projects, ...newProjects]);
+    renderHomeProjects([...projects, ...window.getMissingPortfolioProjects(projects, content)]);
   }
 }
 
@@ -467,7 +461,7 @@ function syncJournalActionLink(row, selector, url, label, className) {
   }
 }
 
-async function hydrateProfessional() {
+async function hydrateProfessional(content = {}) {
   const projects = await window.sbHelpers.getProjects();
   if (!projects || projects.length === 0) return;
 
@@ -512,14 +506,16 @@ async function hydrateProfessional() {
     { match: p => /asep|haptic/i.test(p.title || '') || /haptic-helmet-nav/i.test(p.github_url || ''), entryText: /asep|haptic/i },
     { match: p => /cbse/i.test(p.title || '') || /CBSE-Website/i.test(p.github_url || ''), entryText: /cbse/i },
     { match: p => /gyro|aem/i.test(p.title || '') || /gyro-ball-controller/i.test(p.github_url || ''), entryText: /gyro|aem/i },
-    { match: p => /vision\s*2\s*braille/i.test(p.title || '') || /vision-2-braille/i.test(p.github_url || ''), entryText: /vision2braille/i },
-    { match: p => /landchain|land\s+registry/i.test(p.title || '') || /smart-registry-system/i.test(p.github_url || ''), entryText: /landchain/i }
+    { match: p => /vision\s*2\s*braille/i.test(p.title || '') || /vision-2-braille/i.test(p.github_url || ''), entryText: /vision2braille/i, seedKey: 'portfolio_vision2braille_id' },
+    { match: p => /landchain|land\s+registry/i.test(p.title || '') || /smart-registry-system/i.test(p.github_url || ''), entryText: /landchain/i, seedKey: 'portfolio_landchain_id' }
   ];
 
   const entries = Array.from(document.querySelectorAll('.spread-chapter[data-spread-idx="3"] .p-project-entry'));
-  slotMatchers.forEach(({ match, entryText }) => {
-    const proj = profProjects.find(match);
+  slotMatchers.forEach(({ match, entryText, seedKey }) => {
+    const rowId = content[seedKey];
+    const proj = profProjects.find(rowId ? p => String(p.id) === String(rowId) : match);
     const entry = entries.find(el => entryText.test(el.textContent || ''));
+    if (entry && rowId) entry.style.display = proj ? '' : 'none';
     if (!proj || !entry) return;
     matched.add(proj);
 
@@ -540,7 +536,7 @@ async function hydrateProfessional() {
       chipList.innerHTML = proj.tech_tags.map(t => `<span class="p-chip">${escHtml(t)}</span>`).join('');
     }
 
-    const ghLink = entry.querySelector('a[href*="github.com"]');
+    const ghLink = entry.querySelector('[data-cms-github]') || entry.querySelector('a[href*="github.com"]');
     if (ghLink) {
       if (proj.github_url) {
         ghLink.href = proj.github_url;
@@ -550,7 +546,7 @@ async function hydrateProfessional() {
       }
     }
 
-    const liveLink = entry.querySelector('a:not([href*="github.com"])');
+    const liveLink = entry.querySelector('[data-cms-live]') || entry.querySelector('a:not([href*="github.com"])');
     if (liveLink) {
       if (proj.live_url) {
         liveLink.href = proj.live_url;
@@ -558,6 +554,12 @@ async function hydrateProfessional() {
       } else {
         liveLink.style.display = 'none';
       }
+    }
+
+    const photoButton = entry.querySelector('[data-project-thumbnail]');
+    if (photoButton) {
+      photoButton.dataset.projectThumbnail = proj.thumbnail_url || '';
+      photoButton.style.display = proj.thumbnail_url ? '' : 'none';
     }
   });
 

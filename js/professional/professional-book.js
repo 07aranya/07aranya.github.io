@@ -247,8 +247,8 @@ function initProjectMediaModals() {
   const pmImg = document.getElementById('pmImg');
   const pmCount = document.getElementById('pmCount');
 
-  function openPhotoModal(key) {
-    activePhotos = projectPhotos[key] || [];
+  function openPhotoModal(key, thumbnail) {
+    activePhotos = thumbnail ? [thumbnail] : (projectPhotos[key] || []);
     if (!activePhotos.length || !pm || !pmImg) return;
     photoIdx = 0;
     updatePhoto(0);
@@ -276,6 +276,9 @@ function initProjectMediaModals() {
   document.getElementById('fnPhotosBtn')?.addEventListener('click', (e) => { e.preventDefault(); openPhotoModal('fn'); });
   document.getElementById('asepPhotosBtn')?.addEventListener('click', (e) => { e.preventDefault(); openPhotoModal('asep'); });
   document.getElementById('aemPhotosBtn')?.addEventListener('click', (e) => { e.preventDefault(); openPhotoModal('aem'); });
+  document.querySelectorAll('[data-project-thumbnail]').forEach(button => {
+    button.addEventListener('click', () => openPhotoModal(null, button.dataset.projectThumbnail));
+  });
 
   document.getElementById('pmClose')?.addEventListener('click', () => pm?.classList.remove('open'));
   document.getElementById('pmPrev')?.addEventListener('click', (e) => { e.stopPropagation(); updatePhoto(-1); });

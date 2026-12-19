@@ -192,8 +192,8 @@ window.SITE_DEFAULT_DATA = {
       lead_description: 'a real-time indian sign language fingerspelling recognizer that translates webcam hand gestures into tactile six-dot braille using an ESP32-controlled solenoid cell, with voice feedback and a live dashboard.',
       tech_tags: ['python', 'opencv', 'mediapipe', 'scikit-learn', 'flask', 'esp32'],
       github_url: 'https://github.com/07aranya/vision-2-braille',
-      live_url: '',
-      thumbnail_url: '',
+      live_url: 'https://07aranya.site/vision-2-braille/',
+      thumbnail_url: 'images/projects/vision2braille.jpg',
       is_featured: false,
       page_visibility: 'both',
       display_order: 7
@@ -204,8 +204,8 @@ window.SITE_DEFAULT_DATA = {
       lead_description: 'a digital land registry for managing property records, verifying ownership, and processing transfer requests. a flask and mysql backend uses a SHA-256 hash chain to make transaction history tamper-evident.',
       tech_tags: ['python', 'flask', 'mysql', 'javascript', 'sha-256'],
       github_url: 'https://github.com/07aranya/smart-registry-system',
-      live_url: '',
-      thumbnail_url: '',
+      live_url: 'https://landchain-web-production.up.railway.app/login',
+      thumbnail_url: 'images/projects/landchain.jpg',
       is_featured: false,
       page_visibility: 'both',
       display_order: 8
@@ -830,6 +830,16 @@ window.SITE_DEFAULT_DATA = {
     "category": "general"
   },
   {
+    "path": "images\\projects\\landchain.jpg",
+    "name": "landchain.jpg",
+    "category": "general"
+  },
+  {
+    "path": "images\\projects\\vision2braille.jpg",
+    "name": "vision2braille.jpg",
+    "category": "general"
+  },
+  {
     "path": "images\\projects\\vrgame.jpeg",
     "name": "vrgame.jpeg",
     "category": "general"
@@ -865,4 +875,18 @@ window.SITE_DEFAULT_DATA = {
     "category": "general"
   }
 ]
+};
+
+// These keys record the CMS row IDs after the new projects are imported.
+window.portfolioProjectKeys = {
+  'Vision2Braille': 'portfolio_vision2braille_id',
+  'LandChain — Land Registry': 'portfolio_landchain_id'
+};
+
+window.getMissingPortfolioProjects = function (projects, content = {}) {
+  return window.SITE_DEFAULT_DATA.projects.filter(project =>
+    window.portfolioProjectKeys[project.title] && !content[window.portfolioProjectKeys[project.title]] && !projects.some(existing =>
+      existing.title === project.title || existing.github_url === project.github_url
+    )
+  );
 };
